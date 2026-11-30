@@ -30,3 +30,11 @@ CREATE INDEX IF NOT EXISTS idx_leads_score    ON leads (score);
 CREATE INDEX IF NOT EXISTS idx_leads_decision ON leads (decision);
 CREATE INDEX IF NOT EXISTS idx_leads_deadline ON leads (deadline);
 CREATE INDEX IF NOT EXISTS idx_leads_created  ON leads (created_at);
+
+-- Prozorro tenders already checked and rejected (wrong CPV or region),
+-- so the change feed does not re-download them on every modification.
+CREATE TABLE IF NOT EXISTS prozorro_skipped (
+  tender_id  TEXT PRIMARY KEY,
+  reason     TEXT NOT NULL,
+  checked_at TEXT NOT NULL DEFAULT (datetime('now'))
+);

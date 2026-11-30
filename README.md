@@ -24,10 +24,20 @@ cd /root/lead-agent && git pull && npm install
 ## Збір тендерів Prozorro (етап 1)
 
 ```bash
-npm run backfill   # перше заповнення за 14 днів (кілька хвилин)
+npm run backfill   # перше заповнення за 14 днів (близько 2 годин)
 npm run collect    # дочитати нові зміни з місця, де зупинились
 npm run leads      # показати відкриті тендери (npm run leads -- --all — усі)
 ```
+
+Щоб перше заповнення не обірвалося, якщо закрити SSH, запускайте його у фоні:
+
+```bash
+nohup npm run backfill > data/backfill.log 2>&1 &
+tail -f data/backfill.log   # дивитись прогрес, вихід — Ctrl+C (заповнення продовжиться)
+```
+
+Область визначається за адресою об'єкта (`items[].deliveryAddress`), не замовника.
+Список областей — у `src/config/profile.json` (`regions_main`, `regions_neighbor`).
 
 ## Структура
 

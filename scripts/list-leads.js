@@ -6,7 +6,7 @@ import { getDb, closeDb } from '../src/db/index.js';
 const all = process.argv.includes('--all');
 const rows = getDb()
   .prepare(
-    `SELECT external_id, customer_name, locality, amount_uah, deadline, status, title, url
+    `SELECT external_id, customer_name, region, locality, amount_uah, deadline, status, title, url
      FROM leads
      ${all ? '' : "WHERE status IN ('active.enquiries', 'active.tendering')"}
      ORDER BY deadline IS NULL, deadline`,
@@ -18,7 +18,7 @@ const date = (v) => (v ? new Date(v).toLocaleString('uk-UA', { timeZone: 'Europe
 const cut = (s, n) => (!s ? '—' : s.length > n ? s.slice(0, n - 1) + '…' : s);
 
 for (const r of rows) {
-  console.log(`${r.external_id} | до ${date(r.deadline)} | ${money(r.amount_uah)} | ${cut(r.locality, 20)}`);
+  console.log(`${r.external_id} | до ${date(r.deadline)} | ${money(r.amount_uah)} | ${cut(r.locality, 25)}, ${cut((r.region || '').replace(' область', ' обл.'), 20)}`);
   console.log(`  ${cut(r.customer_name, 80)}`);
   console.log(`  ${cut(r.title, 110)}`);
   console.log(`  ${r.url}\n`);

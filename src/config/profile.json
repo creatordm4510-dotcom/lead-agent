@@ -1,8 +1,20 @@
 {
   "company": "ПП «Креатор ДМ»",
   "base_city": "Черкаси",
-  "base_coords": { "lat": 49.4444, "lon": 32.0598 },
-  "regions": ["Черкаська"],
+  "base_coords": {
+    "lat": 49.4444,
+    "lon": 32.0598
+  },
+  "_regions_note": "Object location (items[].deliveryAddress.region) must contain one of these stems (lowercase). Edit freely.",
+  "regions_main": [
+    "черкаськ"
+  ],
+  "regions_neighbor": [
+    "київськ",
+    "полтавськ",
+    "кіровоградськ",
+    "вінницьк"
+  ],
   "radius_full_score_km": 50,
   "amount_min_uah": null,
   "amount_max_uah": null,
@@ -24,5 +36,7 @@
     "ангари, склади",
     "промислові будівлі з металоконструкцій і сендвіч-панелей"
   ],
-  "experience": ["об'єкти великих агрохолдингів (МХП)"]
+  "experience": [
+    "об'єкти великих агрохолдингів (МХП)"
+  ]
 }

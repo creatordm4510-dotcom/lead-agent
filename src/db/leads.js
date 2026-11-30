@@ -30,3 +30,17 @@ export function leadExists(id) {
 function pick(lead) {
   return Object.fromEntries(FIELDS.map((f) => [f, lead[f] ?? null]));
 }
+
+export function isSkipped(tenderId) {
+  return !!getDb().prepare('SELECT 1 FROM prozorro_skipped WHERE tender_id = ?').get(tenderId);
+}
+
+export function markSkipped(tenderId, reason) {
+  getDb()
+    .prepare('INSERT OR REPLACE INTO prozorro_skipped (tender_id, reason) VALUES (?, ?)')
+    .run(tenderId, reason);
+}
+
+export function clearSkipped(reason) {
+  getDb().prepare('DELETE FROM prozorro_skipped WHERE reason = ?').run(reason);
+}
