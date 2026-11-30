@@ -21,6 +21,14 @@ cd /root/lead-agent && git pull && npm install
 
 Проєкт `specteh-bot` ці команди не зачіпають. Не використовуйте `pm2 ... all`.
 
+## Збір тендерів Prozorro (етап 1)
+
+```bash
+npm run backfill   # перше заповнення за 14 днів (кілька хвилин)
+npm run collect    # дочитати нові зміни з місця, де зупинились
+npm run leads      # показати відкриті тендери (npm run leads -- --all — усі)
+```
+
 ## Структура
 
 - `src/collectors` — збирачі (Prozorro, ЄДЕССБ)

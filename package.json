@@ -4,9 +4,14 @@
   "private": true,
   "description": "Lead finder for construction tenders in Cherkasy region (PP Creator DM)",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "check": "node scripts/check-db.js"
+    "check": "node scripts/check-db.js",
+    "backfill": "node scripts/backfill.js",
+    "collect": "node src/jobs/collect-prozorro.js",
+    "leads": "node scripts/list-leads.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.10.0",

@@ -1,0 +1,43 @@
+import { log } from './log.js';
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const MIN_DELAY_MS = Number(process.env.PROZORRO_REQUEST_DELAY_MS) || 300;
+let lastRequestAt = 0;
+
+// GET JSON with a global min delay between requests and retries on 429/5xx/network errors.
+export async function getJson(url, { retries = 5 } = {}) {
+  for (let attempt = 0; ; attempt++) {
+    const wait = lastRequestAt + Math.max(MIN_DELAY_MS, 300) - Date.now();
+    if (wait > 0) await sleep(wait);
+    lastRequestAt = Date.now();
+
+    let res;
+    try {
+      res = await fetch(url, {
+        headers: { Accept: 'application/json', 'User-Agent': 'lead-agent/0.1' },
+        signal: AbortSignal.timeout(60_000),
+      });
+    } catch (err) {
+      if (attempt >= retries) throw err;
+      const backoff = 2000 * 2 ** attempt;
+      log.warn(`network error (${err.message}), retry in ${backoff} ms`);
+      await sleep(backoff);
+      continue;
+    }
+
+    if (res.ok) return res.json();
+
+    if ((res.status === 429 || res.status >= 500) && attempt < retries) {
+      const retryAfter = Number(res.headers.get('retry-after'));
+      const backoff = retryAfter > 0 ? retryAfter * 1000 : 2000 * 2 ** attempt;
+      log.warn(`HTTP ${res.status}, retry in ${backoff} ms`);
+      await sleep(backoff);
+      continue;
+    }
+
+    const err = new Error(`HTTP ${res.status} for ${url}`);
+    err.status = res.status;
+    throw err;
+  }
+}
