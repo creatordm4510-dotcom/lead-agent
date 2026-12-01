@@ -16,7 +16,7 @@
     "вінницьк"
   ],
   "radius_full_score_km": 50,
-  "amount_min_uah": null,
+  "amount_min_uah": 500000,
   "amount_max_uah": null,
   "max_consequence_class": "CC3",
   "subcontracting": null,

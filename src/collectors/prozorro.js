@@ -1,13 +1,9 @@
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readConfig } from '../config/load.js';
 import { getJson } from '../lib/http.js';
 import { readState, writeState } from '../lib/state.js';
 import { log } from '../lib/log.js';
 import { upsertLead, leadExists, isSkipped, markSkipped, clearSkipped } from '../db/leads.js';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const readConfig = (name) => JSON.parse(fs.readFileSync(path.join(here, '..', 'config', name), 'utf8'));
 const cpvConfig = readConfig('cpv.json');
 const profile = readConfig('profile.json');
 

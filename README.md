@@ -39,6 +39,23 @@ tail -f data/backfill.log   # дивитись прогрес, вихід — Ct
 Область визначається за адресою об'єкта (`items[].deliveryAddress`), не замовника.
 Список областей — у `src/config/profile.json` (`regions_main`, `regions_neighbor`).
 
+## Оцінка через Claude (етап 2)
+
+Потрібно у `.env`: `ANTHROPIC_API_KEY` (ключ з console.anthropic.com), моделі вже вказані.
+
+```bash
+npm run analyze                    # оцінити нові тендери (від 500 000 грн) + розбір документації для балу > 60
+npm run analyze -- --no-deep       # лише швидка оцінка
+npm run analyze -- --rescore       # переоцінити всі відкриті
+npm run leads                      # список, найкращі зверху
+npm run show -- UA-2026-...        # усе про один тендер
+npm run show -- UA-2026-... --review   # зробити (або повторити) розбір документації для нього
+```
+
+Бали: тип робіт 0–30 і вимоги 0–15, надійність замовника 0–10 — оцінює Claude; відстань 0–20 рахує код
+з приблизної відстані від Claude; сума 0–15 і термін 0–10 рахує код. Невідомий критерій — половина балів.
+Тексти запитів до Claude: `src/analyst/prompts/*.md`. Поріг суми: `amount_min_uah` у `src/config/profile.json`.
+
 ## Структура
 
 - `src/collectors` — збирачі (Prozorro, ЄДЕССБ)
