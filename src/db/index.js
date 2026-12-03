@@ -36,6 +36,9 @@ const LEAD_COLUMNS = {
   deep_review: 'TEXT',
   deep_reviewed_at: 'TEXT',
   analysis_error: 'TEXT',
+  notified_at: 'TEXT',
+  decision_at: 'TEXT',
+  remind_at: 'TEXT',
 };
 
 function migrate(db) {

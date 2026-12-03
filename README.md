@@ -56,6 +56,23 @@ npm run show -- UA-2026-... --review   # зробити (або повторит
 з приблизної відстані від Claude; сума 0–15 і термін 0–10 рахує код. Невідомий критерій — половина балів.
 Тексти запитів до Claude: `src/analyst/prompts/*.md`. Поріг суми: `amount_min_uah` у `src/config/profile.json`.
 
+## Telegram і Google Sheets (етап 3)
+
+Бот працює постійно як процес PM2 `lead-agent`: кожні 2 години збирає й оцінює нові тендери
+(термінові надсилає одразу), о 08:00 за Києвом надсилає дайджест.
+
+```bash
+npm run digest                      # надіслати дайджест зараз
+npm run pipeline                    # один повний цикл вручну
+pm2 start ecosystem.config.cjs      # запустити бота з розкладом (лише lead-agent)
+pm2 logs lead-agent                 # журнал
+pm2 restart lead-agent              # після git pull або зміни .env
+pm2 save                            # щоб запускався після перезавантаження сервера
+```
+
+Команди в боті: /digest, /run, /status. Бот відповідає лише на chat id з `.env`.
+Ніколи не використовуйте `pm2 ... all` — на сервері працює specteh-bot.
+
 ## Структура
 
 - `src/collectors` — збирачі (Prozorro, ЄДЕССБ)

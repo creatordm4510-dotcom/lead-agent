@@ -13,12 +13,18 @@
     "collect": "node src/jobs/collect-prozorro.js",
     "leads": "node scripts/list-leads.js",
     "analyze": "node src/jobs/analyze.js",
-    "show": "node scripts/show-lead.js"
+    "show": "node scripts/show-lead.js",
+    "digest": "node src/jobs/digest.js",
+    "pipeline": "node src/jobs/pipeline-run.js",
+    "bot": "node src/jobs/bot.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",
     "better-sqlite3": "^11.10.0",
     "dotenv": "^16.4.7",
+    "google-auth-library": "^11.3.4",
+    "node-cron": "^4.6.0",
+    "telegraf": "^4.16.3",
     "word-extractor": "^1.0.4",
     "zod": "^4.6.7"
   }
